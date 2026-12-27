@@ -16,11 +16,11 @@
 ---
 
 ### 📌 Featured Projects
-### 🚀 Featured Projects
 
-- [**Distributed Hadoop & Web-Crawling ETL Pipeline**]((https://github.com/amixt26/Data_Engineering_Project_18.git)): Built a multi-node Apache Hadoop cluster (HDFS/YARN) connected over Tailscale with an automated Python & Playwright crawler, HDFS media archival, and MySQL ingestion pipeline.
-- [**DataCo Smart Supply Chain Analytics & Forecasting**]((https://github.com/amixt26/supply-chain-sla-profitability-sas.git)): Led data cleaning, feature engineering, and What-If forecasting in SAS Studio and SAS Visual Analytics as project manager and business analyst.
-- [**Habit-Tracker Analytics Module (Group Ace)**]((https://github.com/ksayedahmad/Habit-Tracker_Group_Ace.git)): Developed the Python analytics module using pandas and NumPy, backed by unit/integration tests, flake8 linting, and peer code reviews.
+- [**Distributed Hadoop & Web-Crawling ETL Pipeline**](https://github.com/amixt26/Data_Engineering_Project_18): Built a multi-node Apache Hadoop cluster (HDFS/YARN) connected over Tailscale with an automated Python & Playwright crawler, HDFS media archival, and MySQL ingestion pipeline.
+- [**DataCo Smart Supply Chain Analytics & Forecasting**](https://github.com/amixt26/supply-chain-sla-profitability-sas): Led data cleaning, feature engineering, and What-If forecasting in SAS Studio and SAS Visual Analytics as project manager and business analyst.
+- [**Habit-Tracker Analytics Module (Group Ace)**](https://github.com/ksayedahmad/Habit-Tracker_Group_Ace): Developed the Python analytics module using pandas and NumPy, backed by unit/integration tests, flake8 linting, and peer code reviews.
+
 
 ---
 
