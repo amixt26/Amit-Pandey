@@ -16,13 +16,15 @@
 ---
 
 ### 📌 Featured Projects
+### 🚀 Featured Projects
 
-- [**Automated ETL Data Pipeline**](https://github.com/yourhandle/project-repo-1): Daily scheduled extraction from public REST APIs into PostgreSQL via Docker, visualized in a live Streamlit dashboard.
-- [**Production ML Inference Service**](https://github.com/yourhandle/project-repo-2): Containerized predictive classification API built with FastAPI and Scikit-Learn with automated unit testing.
+- [**Distributed Hadoop & Web-Crawling ETL Pipeline**]((https://github.com/amixt26/Data_Engineering_Project_18.git)): Built a multi-node Apache Hadoop cluster (HDFS/YARN) connected over Tailscale with an automated Python & Playwright crawler, HDFS media archival, and MySQL ingestion pipeline.
+- [**DataCo Smart Supply Chain Analytics & Forecasting**]((https://github.com/amixt26/supply-chain-sla-profitability-sas.git)): Led data cleaning, feature engineering, and What-If forecasting in SAS Studio and SAS Visual Analytics as project manager and business analyst.
+- [**Habit-Tracker Analytics Module (Group Ace)**]((https://github.com/ksayedahmad/Habit-Tracker_Group_Ace.git)): Developed the Python analytics module using pandas and NumPy, backed by unit/integration tests, flake8 linting, and peer code reviews.
 
 ---
 
 ### 📬 Connect With Me
 
-- **LinkedIn:** [linkedin.com/in/yourprofile](https://linkedin.com/in/yourprofile)
-- **Email:** your.email@example.com
+- **XingURL:** https://www.xing.com/profile/Amit_Pandey044030/web_profiles?nwt_nav=profile
+- **Email:** 2026amitp@gmail.com
