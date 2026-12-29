@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Pandey — Applied Data Science &amp; AI</title>
+  <style>
+    :root {
+      --paper: #dcdcdc;
+      --paper-2: #cfcfcd;
+      --ink: #111111;
+      --ink-muted: #4b4b4d;
+      --pitch: #070708;
+      --pitch-2: #121215;
+      --pitch-3: #17171b;
+      --white: #f4f4f6;
+      --white-muted: #a3a3aa;
+      --line-dark: rgba(244, 244, 246, 0.14);
+      --line-bright: rgba(244, 244, 246, 0.32);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--pitch);
+      color: var(--white);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+
+    .split-band {
+      position: relative;
+      background: var(--pitch);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .split-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      clip-path: polygon(0 0, 56% 0, 44% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .split-band.alt::before {
+      clip-path: polygon(0 0, 41% 0, 33% 100%, 0% 100%);
+    }
+
+    .split-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.45rem 0;
+    }
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 0.25rem 0.55rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--white);
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover { opacity: 0.72; }
+    .nav-pill {
+      background: #ffffff;
+      color: #111111 !important;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 3rem 0 4.5rem;
+      min-height: 74vh;
+    }
+    .hero-hi {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hero-name {
+      margin: 0;
+      font-size: clamp(2.6rem, 5.2vw, 4rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .hero-role {
+      margin: 0.7rem 0 1.75rem;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .icon-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .sq-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      height: 2.5rem;
+      padding: 0 0.9rem;
+      background: var(--paper-2);
+      color: var(--ink);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .sq-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .sq-btn:hover { background: var(--ink); color: #ffffff; transform: translateY(-1px); }
+    .copy-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .copy-note.show { opacity: 1; }
+
+    .hero-portrait { display: flex; justify-content: center; align-items: flex-end; }
+    .portrait-frame {
+      width: min(360px, 84vw);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--pitch-2);
+      border: 1px solid var(--line-dark);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+      display: block;
+    }
+    .portrait-fallback {
+      font-family: var(--font-mono);
+      font-size: 2.2rem;
+      color: var(--white);
+      text-align: center;
+      padding: 1rem;
+    }
+    .portrait-fallback small { display: block; font-size: 0.72rem; color: var(--white-muted); margin-top: 0.4rem; }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2.75rem;
+      padding: 4.5rem 0;
+      align-items: start;
+    }
+    .sec-left { color: var(--ink); padding-right: 1.5rem; }
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 0.45rem;
+    }
+    .sec-heading {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .sec-lead { margin: 0; font-size: 0.96rem; color: var(--ink-muted); max-width: 24rem; }
+    .sec-right { color: var(--white); padding-left: 2.25rem; }
+
+    /* Projects */
+    .card-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+    .project-card {
+      background: linear-gradient(180deg, var(--pitch-3) 0%, var(--pitch-2) 100%);
+      border: 1px solid var(--line-dark);
+      border-left: 2px solid var(--line-bright);
+      padding: 1.35rem 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .project-card:hover {
+      border-color: #ffffff;
+      border-left-color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .p-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--white-muted); margin-bottom: 0.35rem; }
+    .p-title { margin: 0 0 0.35rem; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; }
+    .p-desc { margin: 0; font-size: 0.9rem; color: var(--white-muted); }
+    .p-action {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      border: 1px solid var(--line-bright);
+      padding: 0.42rem 0.75rem;
+      white-space: nowrap;
+      color: var(--white);
+    }
+    .project-card:hover .p-action { background: #ffffff; color: #111111; border-color: #ffffff; }
+
+    /* Experience Rail */
+    .exp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.25rem 0 0.25rem 1.35rem;
+      border-left: 1px solid var(--line-bright);
+    }
+    .exp-row {
+      position: relative;
+      padding: 0.45rem 0 1.35rem;
+    }
+    .exp-row:last-child { padding-bottom: 0.2rem; }
+    .exp-row::before {
+      content: "";
+      position: absolute;
+      left: -1.66rem;
+      top: 0.85rem;
+      width: 0.52rem;
+      height: 0.52rem;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--pitch);
+    }
+    .exp-date { font-family: var(--font-mono); font-size: 0.76rem; color: var(--white-muted); }
+    .exp-role { margin: 0.2rem 0 0.15rem; font-size: 1.02rem; font-weight: 600; }
+    .exp-org { margin: 0 0 0.25rem; font-size: 0.88rem; color: var(--white); }
+    .exp-detail { margin: 0; font-size: 0.88rem; color: var(--white-muted); }
+
+    /* Stack */
+    .stack-list {
+      margin: 0;
+      background: var(--pitch-2);
+      border: 1px solid var(--line-dark);
+      padding: 0 1.25rem;
+    }
+    .stack-row {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .stack-row:last-child { border-bottom: 0; }
+    .stack-k { color: var(--white-muted); }
+    .stack-v { margin: 0; color: var(--white); }
+
+    footer {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.65rem 2rem 2.6rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--white-muted);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 42rem;
+      background: var(--pitch-2);
+      border: 1px solid var(--line-bright);
+      padding: 1.85rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+    .modal-close {
+      border: 1px solid var(--line-bright);
+      padding: 0.32rem 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--white);
+    }
+    .m-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--white-muted);
+      text-transform: uppercase;
+      margin: 1rem 0 0.3rem;
+    }
+    .modal-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #111111;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .split-band::before, .split-band.alt::before { clip-path: polygon(0 0, 100% 0, 100% 44%, 0% 50%); }
+      .hero-grid, .sec-grid { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0; }
+      .sec-left, .sec-right { padding: 0; }
+      .stack-row, .project-card { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="split-band" id="top">
+    <div class="split-inner">
+      <nav class="topbar" aria-label="Primary">
+        <a href="#top" class="brand-mark">AP</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact" class="nav-pill">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-hi">Hi, I am</p>
+          <h1 class="hero-name">Amit Pandey</h1>
+          <p class="hero-role">M.Sc. Applied Data Science &amp; AI · Mannheim &amp; Heidelberg</p>
+          <div class="icon-row">
+            <button type="button" class="sq-btn" id="btn-email" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+              <span>Email</span>
+            </button>
+            <a class="sq-btn" href="https://github.com/amixt26" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a class="sq-btn" href="https://www.xing.com/profile/Amit_Pandey087971/web_profiles?nwt_nav=profile" target="_blank" rel="noopener noreferrer" aria-label="XING profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.188 0c-.517 0-.741.325-.927.66 0 0-7.455 13.224-7.702 13.657.015.024 4.919 9.023 4.919 9.023.17.308.436.66.967.66h3.454c.211 0 .375-.078.463-.22.089-.151.089-.346-.009-.536l-4.879-8.916c-.004-.006-.004-.016 0-.022L22.139.756c.095-.191.097-.387.006-.535C22.056.078 21.894 0 21.686 0h-3.498zM3.648 4.74c-.211 0-.385.074-.473.216-.09.149-.078.339.02.531l2.34 4.05c.004.01.004.016 0 .021L1.86 16.051c-.099.188-.093.381 0 .529.085.142.239.234.45.234h3.461c.518 0 .766-.348.945-.667l3.734-6.609-2.378-4.155c-.172-.315-.434-.659-.962-.659H3.648v.016z" />
+              </svg>
+              <span>XING</span>
+            </a>
+            <a class="sq-btn" href="https://x.com/de_amits" target="_blank" rel="noopener noreferrer" aria-label="X profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span>X</span>
+            </a>
+            <span class="copy-note" id="copy-note">copied 2026amitp@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <div class="portrait-frame" id="portrait-box">
+            <img id="hero-photo" src="./assets/amit-headshot.jpg" alt="Amit Pandey" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="split-band alt" id="about">
+      <div class="split-inner sec-grid">
+        <div class="sec-left">
+          <p class="sec-eyebrow">Profile</p>
+          <h2 class="sec-heading">About</h2>
+          <p class="sec-lead">
+            M.Sc. Applied Data Science &amp; AI at SRH University Heidelberg. Seeking Werkstudent roles in ML, MLOps, or data engineering.
+          </p>
+        </div>
+        <div class="sec-right">
+          <dl class="stack-list" id="stack-list"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-band" id="projects">
+      <div class="split-inner sec-grid">
+        <div class="sec-left">
+          <p class="sec-eyebrow">Repositories</p>
+          <h2 class="sec-heading">Projects</h2>
+          <p class="sec-lead">
+            Data pipelines, automated testing, and analytics work.
+          </p>
+        </div>
+        <div class="sec-right">
+          <ul class="card-stack" id="project-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-band alt" id="experience">
+      <div class="split-inner sec-grid">
+        <div class="sec-left">
+          <p class="sec-eyebrow">May 2023 – Oct 2028</p>
+          <h2 class="sec-heading">Experience</h2>
+          <p class="sec-lead">
+            Education, IT operations, and network roles.
+          </p>
+        </div>
+        <div class="sec-right">
+          <ul class="exp-list" id="experience-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <span>© 2026 Amit Pandey</span>
+    <span>2026amitp@gmail.com</span>
+  </footer>
+
+  <div class="modal-bg" id="modal-bg" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <span class="exp-date" id="m-sub"></span>
+        <button type="button" class="modal-close" id="modal-close">Close</button>
+      </div>
+      <h3 id="m-title" style="margin:0 0 0.5rem;"></h3>
+      <div class="m-label">Overview</div>
+      <p id="m-problem" style="margin:0;"></p>
+      <div class="m-label">Work done</div>
+      <ul id="m-approach" style="margin:0;padding-left:1.2rem;color:var(--white-muted);"></ul>
+      <div class="m-label">Result</div>
+      <p id="m-impact" style="margin:0;"></p>
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+        <span id="m-stack" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--white-muted);"></span>
+        <a id="m-github" class="modal-btn" href="#" target="_blank" rel="noopener noreferrer">View repository</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PORTFOLIO_DATA = {
+      email: "2026amitp@gmail.com",
+      stack: [
+        { label: "Data & ML", value: "Python, Pandas, NumPy, SAS Studio, SAS Visual Analytics" },
+        { label: "Engineering", value: "Apache Hadoop, HDFS, MySQL, Playwright, Docker" },
+        { label: "Quality", value: "Git, GitHub, Unit & Integration Tests, flake8" },
+        { label: "Languages", value: "English (fluent), German (A1, studying A2)" }
+      ],
+      projects: [
+        {
+          year: "2026",
+          title: "Data_Engineering_Project_18",
+          stack: "Docker · Hadoop/HDFS · Tailscale · Playwright · MySQL",
+          summary: "Biodiversity pipeline on a 4-worker Dockerized Hadoop/HDFS cluster over Tailscale.",
+          github: "https://github.com/amixt26/Data_Engineering_Project_18",
+          problem: "Collect web biodiversity records and store them for SQL queries.",
+          approach: ["Playwright scraper", "4-worker Hadoop/HDFS cluster over Tailscale", "MySQL load"],
+          impact: "Automated crawl-to-MySQL pipeline."
+        },
+        {
+          year: "2026",
+          title: "Habit-Tracker_Group_Ace",
+          stack: "Python · Pandas · NumPy · flake8",
+          summary: "Analytics module (analytics.py), tests, and storage.py review.",
+          github: "https://github.com/ksayedahmad/Habit-Tracker_Group_Ace",
+          problem: "Compute habit metrics cleanly without coupling to storage.",
+          approach: ["analytics.py with Pandas and NumPy", "Unit and integration tests", "storage.py review with flake8"],
+          impact: "Tested analytics module merged with team code."
+        },
+        {
+          year: "2026",
+          title: "supply-chain-sla-profitability-sas",
+          stack: "SAS Studio · SAS Visual Analytics",
+          summary: "DataCo SLA analysis, maps, and What-If profit forecasts.",
+          github: "https://github.com/amixt26/supply-chain-sla-profitability-sas",
+          problem: "Connect delivery SLA delays to margin scenarios.",
+          approach: ["SAS Studio feature prep", "SAS Visual Analytics maps and forecasts"],
+          impact: "Dashboard linking SLA risk to profit."
+        }
+      ],
+      experience: [
+        {
+          date: "May 2023",
+          role: "BCA",
+          org: "DPG Institute of Technology & Management, MDU Rohtak",
+          detail: "Bachelor of Computer Applications."
+        },
+        {
+          date: "Nov 2023 – Jun 2024",
+          role: "Network Support Executive",
+          org: "Taj Hotel Surajkund",
+          detail: "Network operations and uptime support."
+        },
+        {
+          date: "Jul 2024 – Aug 2024",
+          role: "Network Technical Support Executive",
+          org: "Securelynkx Network",
+          detail: "Network diagnostics, tickets, and maintenance."
+        },
+        {
+          date: "Sep 2024 – Nov 2025",
+          role: "IT Executive",
+          org: "Radisson Hotel Udyog Vihar, Gurugram",
+          detail: "L1/L2 support, inventory, hospitality systems, GM and VIP requests."
+        },
+        {
+          date: "Oct 2026 – Oct 2028",
+          role: "M.Sc. Applied Data Science & AI (120 ECTS)",
+          org: "SRH University Heidelberg",
+          detail: "ML, MLOps, and Data Engineering. Cohort Representative (AIM)."
+        }
+      ]
+    };
+
+    document.getElementById("hero-photo").onerror = () => {
+      document.getElementById("portrait-box").innerHTML =
+        '<div class="portrait-fallback">AP<small>assets/amit-headshot.jpg</small></div>';
+    };
+
+    document.getElementById("btn-email").addEventListener("click", async () => {
+      const note = document.getElementById("copy-note");
+      try { await navigator.clipboard.writeText(PORTFOLIO_DATA.email); note.textContent = `copied ${PORTFOLIO_DATA.email}`; }
+      catch (_) { note.textContent = PORTFOLIO_DATA.email; }
+      note.classList.add("show");
+      setTimeout(() => note.classList.remove("show"), 2400);
+    });
+
+    document.getElementById("stack-list").innerHTML = PORTFOLIO_DATA.stack.map((s) =>
+      `<div class="stack-row"><dt class="stack-k">${s.label}</dt><dd class="stack-v">${s.value}</dd></div>`
+    ).join("");
+
+    const modal = document.getElementById("modal-bg");
+    const projectList = document.getElementById("project-list");
+    PORTFOLIO_DATA.projects.forEach((p) => {
+      const li = document.createElement("li");
+      li.className = "project-card";
+      li.innerHTML = `<div><div class="p-meta">${p.year} · ${p.stack}</div><h3 class="p-title">${p.title}</h3><p class="p-desc">${p.summary}</p></div><span class="p-action">Details</span>`;
+      li.addEventListener("click", () => {
+        document.getElementById("m-sub").textContent = `${p.title} · ${p.year}`;
+        document.getElementById("m-title").textContent = p.title;
+        document.getElementById("m-problem").textContent = p.problem;
+        document.getElementById("m-approach").innerHTML = p.approach.map((a) => `<li>${a}</li>`).join("");
+        document.getElementById("m-impact").textContent = p.impact;
+        document.getElementById("m-stack").textContent = p.stack;
+        document.getElementById("m-github").href = p.github;
+        modal.classList.add("open");
+      });
+      projectList.appendChild(li);
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+
+    document.getElementById("experience-list").innerHTML = PORTFOLIO_DATA.experience.map((e) =>
+      `<li class="exp-row"><div class="exp-date">${e.date}</div><h3 class="exp-role">${e.role}</h3><div class="exp-org">${e.org}</div><p class="exp-detail">${e.detail}</p></li>`
+    ).join("");
+  </script>
+</body>
+</html>
